@@ -66,8 +66,9 @@ const svg=$('#m'),pad=$('#hit'),wp=(x,y)=>{const r=svg.getBoundingClientRect(),v
 const dentro=(x,y,r)=>{let k=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>y!==r[j][1]>y&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])k=!k;return k};
 const verso=(q,m)=>{const g=L[cur];let b=null;g.r.forEach((r,n)=>{for(let i=0;i<r.length-1;i++){const[ax,ay]=r[i],[bx,by]=r[i+1],l=Math.hypot(bx-ax,by-ay)||1,u=Math.max(0,Math.min(1,((q.x-ax)*(bx-ax)+(q.y-ay)*(by-ay))/l/l)),x=ax+u*(bx-ax),y=ay+u*(by-ay),d=Math.hypot(q.x-x,q.y-y);if(!b||d<b.d)b={d,x,y,n,v:[(by-ay)/l,-(bx-ax)/l]}}});
  if(b&&b.d<8){let v=b.v;const t=dentro(b.x+v[0]*1.5,b.y+v[1]*1.5,g.r[b.n]);if(t!==b.n>0)v=[-v[0],-v[1]];const x=q.x+v[0]*m,y=q.y+v[1]*m,e=m*.7;if(x>g.x+e&&x<g.x+g.w-e&&y>g.y+e&&y<g.y+g.h-e)return v}return[0,q.y-m*1.8<g.y?1:-1]};
+const CORDA={"segugio":[[125.9,131.6],[137.7,290.9]]};
 const draw=()=>{const g=L[cur],v=vb();{const w=svg.parentNode.clientWidth;svg.style.height=w*g.h/g.w+'px'}svg.setAttribute('viewBox',v.join(' '));const k=v[2]/(svg.getBoundingClientRect().width||360);
- const im=`<image href="${IMG[cur]}" xlink:href="${IMG[cur]}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" preserveAspectRatio="none"/>`;let h='';
+ const im=`<image href="${IMG[cur]}" xlink:href="${IMG[cur]}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" preserveAspectRatio="none"/>`;let h='';if(CORDA[cur]){const[[a,b],[c,d]]=CORDA[cur];h+=`<path d="M${a} ${b}L${c} ${d}" stroke="rgba(4,40,56,.55)" stroke-width="${4.5*k}"/><path d="M${a} ${b}L${c} ${d}" stroke="#fff" stroke-width="${2*k}" stroke-dasharray="${7*k} ${4*k}"/><text x="${(a+c)/2+26*k}" y="${(b+d)/2}" font-size="${13*k}" fill="#fff" stroke="#07272f" stroke-width="${3.5*k}">Corda</text>`}
  const A=[...S[cur].i].sort((a,b)=>(a.id===sel)-(b.id===sel)||a.y-b.y);
  for(const q of A){const on=q.id===sel,x=q.x,y=q.y;
   if(q.t==='p'){const r=(on?14:9)*k,sg=1,cy=y-r*1.5,u=verso(q,r*1.5),tx=x+u[0]*r*1.5,ty=y+u[1]*r*1.5;if(on)h+=`<circle cx="${tx}" cy="${ty}" r="${r*1.7}" fill="rgba(255,116,110,.45)"/>`;
