@@ -26,6 +26,7 @@ label{display:grid;gap:4px;font-weight:500;font-size:15px;align-content:end}
 #tip{font-weight:500}
 @media(min-width:900px){#lay{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}#box{margin:0;border-radius:12px;overflow:hidden}#tools{flex-wrap:wrap}}
 #lay,#side{display:grid;gap:14px}
+*{touch-action:manipulation}#mph,#hit{touch-action:pan-y}
 </style></head><body><main>
 <h1>Compila le mappe</h1>
 <div id="tabs" role="group" aria-label="Quale lago"></div>
@@ -103,6 +104,9 @@ pad.addEventListener('touchmove',e=>{if(W||Z.z>1||(D&&D.h))stop(e);each(e,move)}
 pad.addEventListener('touchend',e=>{stop(e);const a=document.activeElement;if(a&&a.blur&&a!==document.body)a.blur();each(e,t=>end(t,1))},{passive:false});pad.addEventListener('touchcancel',e=>each(e,t=>end(t,0)));
 const mouse=f=>e=>{if(Date.now()-lastT>900)f({pointerId:'m',clientX:e.clientX,clientY:e.clientY})};
 pad.addEventListener('mousedown',mouse(down));addEventListener('mousemove',mouse(move));addEventListener('mouseup',mouse(e=>{if(P.has('m'))end(e,1)}));addEventListener('resize',draw);for(const t of['gesturestart','gesturechange'])$('#box').addEventListener(t,e=>e.preventDefault(),{passive:false});
+{let t0=null;document.addEventListener('touchstart',e=>{const t=e.touches[0],b=e.target.closest&&e.target.closest('button');t0=b&&e.touches.length===1?{b,x:t.clientX,y:t.clientY}:null},{passive:true});
+document.addEventListener('touchend',e=>{const q=t0,t=e.changedTouches[0];t0=null;if(!q||!e.cancelable||q.b.disabled||Math.hypot(t.clientX-q.x,t.clientY-q.y)>12)return;if(q.b.closest('main')){e.preventDefault();const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();q.b.click()}},{passive:false});
+document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('main'))e.preventDefault()})}
 card();ui();
 const off=setTimeout(()=>{if(cloud==='wait'){cloud='off';state()}},20000),fail=()=>{clearTimeout(off);cloud='off';state()};
 (window.claude?.use?window.claude.use('db'):Promise.resolve(null)).then(db=>{if(!db)return fail();col=db.collection('piazzole');col.onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;clearTimeout(off);let ch=false;
